@@ -71,32 +71,6 @@ cat > ~/.config/openbox/autostart <<'EOF'
 /usr/local/bin/mainsail-kiosk.sh &
 EOF
 
-# Create systemd service
-echo ""
-echo ">>> Creating systemd service..."
-sudo tee /etc/systemd/system/mainsail-kiosk.service > /dev/null <<EOF
-[Unit]
-Description=Mainsail Kiosk
-After=network.target
-
-[Service]
-Type=simple
-User=$CURRENT_USER
-Environment=DISPLAY=:0
-ExecStart=/usr/bin/startx /usr/bin/openbox-session
-Restart=on-failure
-RestartSec=5
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-# Enable service
-echo ""
-echo ">>> Enabling kiosk service..."
-sudo systemctl daemon-reload
-sudo systemctl enable mainsail-kiosk.service
-
 echo ""
 echo "================================================"
 echo "Installation Complete!"
